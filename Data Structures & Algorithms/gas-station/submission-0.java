@@ -1,0 +1,17 @@
+class Solution {
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        if(Arrays.stream(gas).sum()<Arrays.stream(cost).sum()) return -1;
+        int res=0,total=0;
+        for(int i=0;i<cost.length;i++)
+        {
+            total= total+gas[i]-cost[i];
+            if(total<0)
+            {
+                res=i+1;
+                total=0;            
+            }
+             
+        }
+        return res;
+    }
+}
